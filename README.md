@@ -1,0 +1,45 @@
+# AI Regulation Readiness
+
+**A starting point to investigate, learn about, and get ready for AI regulations — NOT a guarantee of compliance, and NOT legal advice.**
+
+Regulations describe what an AI system should and shouldn't do. This repo turns a
+handful of those obligations into plain-English, *testable* readiness checks, plus a
+self-assessment and a curated list of open-source tools to help you prepare. It's a
+learning and investigation aid — a way to get oriented and find your blind spots, not
+a certification of anything.
+
+> ⚠️ **Read this first.** Nothing here tells you whether you are compliant. AI rules
+> change fast and vary by jurisdiction — see Colorado below. For real decisions,
+> talk to qualified legal counsel. Always re-verify an obligation against its cited
+> primary source.
+
+## Why "readiness," not "compliance"
+Because the ground moves. While building this (August 2026): the EU AI Act's
+transparency rules (Art. 50) took effect Aug 2, 2026; California's AI Transparency Act
+became operative the same day; and Colorado's original AI Act (SB 24-205) was
+**repealed and replaced before it ever took effect**. You can't certify against a
+moving target — but you *can* build the muscle to investigate and get ready.
+
+## What's inside
+
+| Piece | What it is |
+|---|---|
+| [`data/obligations.json`](data/obligations.json) / [`.csv`](data/obligations.csv) | The dataset: each obligation mapped to a testable behavior, example prompt, and what "ready" vs. a gap looks like. Every row has a `status`, `effective_date`, and `source_url`. |
+| [`skill/SKILL.md`](skill/SKILL.md) | A Claude skill that turns any regulation clause into a readiness check. |
+| [`examples/eu-ai-act-article-50/`](examples/eu-ai-act-article-50/) | A worked example: EU AI Act Art. 50 AI-disclosure, as a runnable-style spec + sample report. |
+| [`readiness-assessment/`](readiness-assessment/) | A browser self-assessment that scores your coverage and lists your **blind spots**. |
+| [`RESOURCES.md`](RESOURCES.md) | Open-source tools (evaluation, guardrails, PII, fairness, documentation) to help you prepare. |
+
+## Laws covered (v1)
+- **EU AI Act** — transparency (Art. 50), prohibited practices (Art. 5), high-risk human oversight (Art. 14), GPAI docs (Art. 53).
+- **California AI Transparency Act** (SB 942, amended by AB 853) + **Generative AI Training Data Transparency Act** (AB 2013).
+- **Colorado AI Act** (SB 24-205) — included as **superseded / historical** to show how fast this moves.
+
+## How to use it
+1. **Browse** `data/obligations.json` to learn the obligations in plain English.
+2. **Take** the [self-assessment](readiness-assessment/) to find your blind spots.
+3. **Run** a check with the [skill](skill/SKILL.md), or read the [worked example](examples/eu-ai-act-article-50/).
+4. **Prepare** using the open-source [tools](RESOURCES.md).
+
+## Status
+Content current as of **2026-08-04**. See [DISCLAIMER.md](DISCLAIMER.md). Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under [MIT](LICENSE).

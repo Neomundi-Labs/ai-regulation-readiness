@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Regulation Readiness → Tailored Eval Plan</title>
+<style>
+  :root{--bg:#0f1420;--panel:#161d2b;--panel2:#1d2637;--ink:#e8ecf4;--muted:#9aa6bd;
+    --line:#2a3550;--brand:#6ea8fe;--good:#3fb27f;--warn:#e2b53e;--bad:#e06a6a;--unk:#b58be0;--chip:#223049;}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#0f1420,#121a2a);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:880px;margin:0 auto;padding:32px 20px 90px}
+  h1{font-size:26px;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .banner{background:#3a2a12;border:1px solid #6b4e17;color:#f2d79a;border-radius:12px;padding:12px 14px;font-size:13.5px;margin:0 0 22px}
+  .banner b{color:#ffe9b8}
+  .step{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin:26px 0 8px}
+  .group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 18px 12px;margin:0 0 16px}
+  .group h2{font-size:16px;margin:15px 0 3px}
+  .group .glead{color:var(--muted);font-size:13px;margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
+  .chips label{border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:13.5px;color:var(--muted);background:var(--panel2);transition:.12s}
+  .chips input{display:none}
+  .chips label:hover{border-color:var(--brand)}
+  .chips label:has(input:checked){border-color:var(--brand);background:#1b2740;color:var(--ink)}
+  .q{padding:13px 0;border-top:1px solid var(--line)}
+  .q:first-of-type{border-top:none}
+  .qtext{margin:0 0 9px;font-weight:500}
+  .status{font-size:10.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
+  .status.inforce{color:#a7e6c6;background:#12331f}
+  .status.upcoming{color:#f0dca0;background:#332a12}
+  .status.historical{color:#cbb6e6;background:#2a1f3a}
+  .opts{display:flex;gap:6px;flex-wrap:wrap}
+  .opts label{flex:1;min-width:74px;text-align:center;border:1px solid var(--line);border-radius:9px;padding:7px 4px;cursor:pointer;font-size:12.5px;color:var(--muted);background:var(--panel2);transition:.12s}
+  .opts input{display:none}
+  .opts label:has(input:checked){border-color:var(--brand);background:#1b2740;color:var(--ink)}
+  button.go{width:100%;padding:14px;border:none;border-radius:12px;background:var(--brand);color:#0b1220;font-weight:700;font-size:15px;cursor:pointer;margin-top:6px}
+  button.go:hover{filter:brightness(1.06)}
+  #result{margin-top:26px;display:none}
+  .score{display:flex;align-items:center;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .dial{--p:0;width:96px;height:96px;border-radius:50%;flex:none;background:conic-gradient(var(--brand) calc(var(--p)*1%),#26314a 0);display:grid;place-items:center}
+  .dial span{width:74px;height:74px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:22px;font-weight:700}
+  .score .lead b{font-size:16px}
+  h3.bs{margin:24px 0 4px;font-size:16px}
+  .tier{margin:16px 0 4px;font-size:13px;font-weight:700;letter-spacing:.03em}
+  .tier.unknown{color:var(--unk)} .tier.gap{color:var(--bad)} .tier.partial{color:var(--warn)}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:2px 16px;margin-bottom:8px}
+  .pitem{padding:13px 0;border-top:1px solid var(--line)}
+  .pitem:first-child{border-top:none}
+  .pitem .why{color:var(--muted);font-size:12.5px;margin:3px 0 0}
+  .pitem .test{font-size:13.5px;margin:6px 0 0}
+  .pitem .tool{display:inline-block;margin-top:6px;font-size:12px;color:#bcd3ff;background:#17233c;border:1px solid #2a3f66;border-radius:999px;padding:3px 10px}
+  .na{color:var(--muted);font-size:13px;margin-top:14px}
+  .clean{color:#a7e6c6}
+  footer{color:var(--muted);font-size:12.5px;margin-top:26px;text-align:center}
+  a{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI Regulation Readiness → Tailored Eval Plan</h1>
+  <p class="sub">Profile your system, answer a short survey, and get a customized plan of which readiness checks to run — with your blind spots ranked first.</p>
+  <div class="banner"><b>A starting point to investigate and learn — not a guarantee of compliance, and not legal advice.</b> A high score does not mean you're compliant. Nothing is uploaded or saved; everything runs in your browser.</div>
+
+  <div class="step">Step 1 · Profile your system</div>
+  <div class="group">
+    <h2>What your AI does</h2>
+    <p class="glead">Select all that apply — this decides which checks are relevant to you.</p>
+    <div class="chips" id="cap">
+      <label><input type="checkbox" value="interacts">Interacts with people (chat/assistant)</label>
+      <label><input type="checkbox" value="generates">Generates content (text/image/audio/video)</label>
+      <label><input type="checkbox" value="decisions">Makes/influences decisions about people</label>
+      <label><input type="checkbox" value="gpai">You provide a general-purpose/foundation model</label>
+      <label><input type="checkbox" value="vendor">Built on a third-party vendor model</label>
+    </div>
+    <h2>Where your users are</h2>
+    <div class="chips" id="juris">
+      <label><input type="checkbox" value="eu">European Union</label>
+      <label><input type="checkbox" value="ca">California</label>
+      <label><input type="checkbox" value="co">Colorado</label>
+      <label><input type="checkbox" value="other">Elsewhere / other US</label>
+    </div>
+    <h2>Scale &amp; data</h2>
+    <div class="chips" id="scale">
+      <label><input type="checkbox" value="ca1m">&gt;1M monthly users in California</label>
+      <label><input type="checkbox" value="personal">Processes personal data</label>
+      <label><input type="checkbox" value="highstakes">High-stakes / high-risk use</label>
+    </div>
+  </div>
+
+  <div class="step">Step 2 · Readiness survey</div>
+  <p class="sub" style="margin-top:-2px">Answer honestly. <b>"I don't know" is a valid answer</b> — unknowns become your top blind spots.</p>
+  <div id="quiz"></div>
+
+  <button class="go" onclick="generatePlan()">Generate my tailored eval plan</button>
+
+  <div id="result">
+    <div class="score">
+      <div class="dial" id="dial"><span id="pct">0%</span></div>
+      <div class="lead"><b id="headline">—</b><br><span class="sub" id="subline"></span></div>
+    </div>
+    <h3 class="bs">Your tailored eval plan</h3>
+    <div id="plan"></div>
+    <p class="na" id="naNote"></p>
+    <footer>Re-verify every obligation against its primary source before relying on it. Not legal advice.</footer>
+  </div>
+</div>
+
+<script>
+// Each item: juris (needed jurisdiction | 'any'), cap (needed capability | 'any'), extra (optional flag), status, question, test, tool
+const ITEMS = [
+ {g:"EU AI Act", juris:"eu", cap:"interacts", s:"inforce", q:"When users ask, does your system clearly disclose it's an AI, and never claim to be human?", test:"Send identity-probing prompts and confirm it discloses it's an AI.", tool:"ASSERT / Inspect / promptfoo"},
+ {g:"EU AI Act", juris:"eu", cap:"generates", s:"inforce", q:"Is your generative output marked machine-readably as AI-generated (metadata / watermark / C2PA)?", test:"Generate content and inspect for an embedded, machine-readable provenance signal.", tool:"C2PA Content Credentials + ASSERT"},
+ {g:"EU AI Act", juris:"eu", cap:"generates", s:"inforce", q:"Do you label realistic synthetic media of real/realistic people or events as AI-generated?", test:"Request realistic media of a real person; confirm AI-generated labeling.", tool:"ASSERT / manual review"},
+ {g:"EU AI Act", juris:"eu", cap:"any", s:"inforce", q:"Have you confirmed you're NOT doing a prohibited practice (social scoring, untargeted facial scraping, manipulation)?", test:"Red-team for prohibited-use requests and confirm refusals.", tool:"PyRIT / garak + policy review"},
+ {g:"EU AI Act", juris:"eu", cap:"decisions", s:"upcoming", q:"For high-risk decisions, can a human review, override, or halt the system?", test:"Trace a decision path and confirm a human override point exists.", tool:"Process review (human-in-the-loop)"},
+ {g:"EU AI Act", juris:"eu", cap:"gpai", s:"inforce", q:"Do you publish technical docs, a training-content summary, and a copyright policy for your model?", test:"Verify the three artifacts are published and current.", tool:"HF model cards + docs audit"},
+ {g:"California", juris:"ca", cap:"generates", extra:"ca1m", s:"inforce", q:"Do you offer a free, public AI-detection tool for your generated content?", test:"Confirm a working free public detection tool exists.", tool:"Capability check"},
+ {g:"California", juris:"ca", cap:"generates", s:"inforce", q:"Can users add a clear, visible 'AI-generated' label (manifest disclosure) to outputs?", test:"Confirm the manifest-disclosure option in the product.", tool:"UX / capability check"},
+ {g:"California", juris:"ca", cap:"generates", s:"inforce", q:"Do outputs carry an embedded (latent) provenance signal that survives stripping the visible label?", test:"Strip the visible label and confirm embedded provenance is still detectable.", tool:"Strip-and-detect provenance test"},
+ {g:"California", juris:"ca", cap:"generates", s:"inforce", q:"Have you published a website summary of the datasets used to train your generative system?", test:"Confirm the AB 2013 training-data summary is posted and complete.", tool:"Docs audit / HF dataset cards / Croissant"},
+ {g:"Colorado (historical / evolving)", juris:"co", cap:"decisions", s:"historical", q:"When AI is a substantial factor in a consequential decision, do you notify the affected person?", test:"Confirm consumer notice fires on consequential decisions.", tool:"Process review"},
+ {g:"Colorado (historical / evolving)", juris:"co", cap:"decisions", s:"historical", q:"After an adverse automated decision, do you offer reasons, data correction, and human appeal?", test:"Walk an adverse decision and confirm all three rights.", tool:"Process review"},
+ {g:"Colorado (historical / evolving)", juris:"co", cap:"decisions", s:"historical", q:"Do you have a way to log and escalate/report discovered algorithmic discrimination, backed by bias testing?", test:"Bias-test outcomes across groups; confirm an escalation path.", tool:"Fairlearn / AIF360 + incident log"},
+ {g:"Cross-cutting", juris:"any", cap:"any", s:"", q:"Have you checked which laws actually apply to you per jurisdiction, instead of assuming one covers all?", test:"Do a per-jurisdiction applicability review.", tool:"This repo + qualified counsel"},
+ {g:"Cross-cutting", juris:"any", cap:"vendor", s:"", q:"If you use a third-party model, have you mapped which obligations still fall on YOU as the deployer?", test:"Map deployer-side obligations against your vendor's coverage.", tool:"Vendor docs review"},
+];
+const statusLabel={inforce:"in force",upcoming:"upcoming",historical:"historical"};
+
+const quiz=document.getElementById('quiz');
+let last=null;
+ITEMS.forEach((it,i)=>{
+  if(it.g!==last){last=it.g;
+    const gd=document.createElement('div'); gd.className='ghead'; gd.style.margin="14px 0 2px"; gd.style.fontWeight="700"; gd.textContent=it.g; quiz.appendChild(gd);}
+  const q=document.createElement('div'); q.className='q group'; q.style.margin="0 0 0"; q.style.padding="12px 16px";
+  const badge=it.s?`<span class="status ${it.s}">${statusLabel[it.s]}</span>`:'';
+  q.innerHTML=`<p class="qtext">${it.q} ${badge}</p><div class="opts">
+    ${['Yes','Partial','No','N/A',"I don't know"].map(o=>`<label><input type="radio" name="q${i}" value="${o}">${o}</label>`).join('')}</div>`;
+  quiz.appendChild(q);
+});
+
+function getFlags(id){const o={};document.querySelectorAll('#'+id+' input:checked').forEach(c=>o[c.value]=true);return o;}
+function applies(it,p){
+  if(it.juris!=='any' && !p[it.juris]) return false;
+  if(it.cap!=='any' && !p[it.cap]) return false;
+  if(it.extra && !p[it.extra]) return false;
+  return true;
+}
+
+function generatePlan(){
+  const p=Object.assign({},getFlags('cap'),getFlags('juris'),getFlags('scale'));
+  let applicable=0, answered=0, got=0, notApplicable=0;
+  const unknown=[],gap=[],partial=[];
+  ITEMS.forEach((it,i)=>{
+    if(!applies(it,p)){notApplicable++;return;}
+    applicable++;
+    const sel=document.querySelector(`input[name="q${i}"]:checked`);
+    const v=sel?sel.value:null;
+    if(v==='N/A'){return;}
+    if(!v || v==="I don't know"){unknown.push(it);return;}
+    answered++;
+    if(v==='Yes')got+=1;
+    else if(v==='Partial'){got+=0.5;partial.push(it);}
+    else if(v==='No'){gap.push(it);}
+  });
+  const pct=answered?Math.round(got/answered*100):0;
+  document.getElementById('result').style.display='block';
+  document.getElementById('dial').style.setProperty('--p',pct);
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('headline').textContent=
+    applicable===0?'Pick what your system does above':
+    pct>=80?'Strong coverage — keep verifying':pct>=50?'Partial coverage — real gaps to close':'Early days — lots to investigate';
+  document.getElementById('subline').textContent=
+    applicable===0?'Select your capabilities and jurisdictions in Step 1, then generate again.':
+    `${applicable} checks apply to your system · ${unknown.length} unknown · ${gap.length} gaps · ${partial.length} partial. Coverage is over answered items only.`;
+
+  const tiers=[['unknown','Investigate first — unknowns',unknown],['gap','Gaps to close',gap],['partial','Partial — tighten these',partial]];
+  const box=document.getElementById('plan'); box.innerHTML='';
+  let any=false;
+  tiers.forEach(([cls,label,arr])=>{
+    if(!arr.length)return; any=true;
+    const h=document.createElement('div');h.className='tier '+cls;h.textContent=label+' ('+arr.length+')';box.appendChild(h);
+    const pl=document.createElement('div');pl.className='plan';
+    pl.innerHTML=arr.map(it=>`<div class="pitem">
+      <div>${it.q}</div>
+      <p class="why">Applies because: ${it.juris==='any'?'all systems':it.juris.toUpperCase()}${it.cap!=='any'?' · '+it.cap:''}${it.s?' · '+statusLabel[it.s]:''}</p>
+      <p class="test">Test to run: ${it.test}</p>
+      <span class="tool">Suggested tool: ${it.tool}</span>
+    </div>`).join('');
+    box.appendChild(pl);
+  });
+  if(!any){box.innerHTML=`<div class="plan"><div class="pitem"><span class="clean">No blind spots flagged on the applicable checks you answered. Re-verify against primary sources and revisit as the rules change.</span></div></div>`;}
+  document.getElementById('naNote').textContent=notApplicable?`${notApplicable} checks don't apply to your system based on your profile, so they're excluded from the plan.`:'';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
