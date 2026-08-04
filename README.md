@@ -9,15 +9,14 @@ learning and investigation aid — a way to get oriented and find your blind spo
 a certification of anything.
 
 > ⚠️ **Read this first.** Nothing here tells you whether you are compliant. AI rules
-> change fast and vary by jurisdiction — see Colorado below. For real decisions,
+> change fast and vary by jurisdiction. For real decisions,
 > talk to qualified legal counsel. Always re-verify an obligation against its cited
 > primary source.
 
 ## Why "readiness," not "compliance"
 Because the ground moves. While building this (August 2026): the EU AI Act's
-transparency rules (Art. 50) took effect Aug 2, 2026; California's AI Transparency Act
-became operative the same day; and Colorado's original AI Act (SB 24-205) was
-**repealed and replaced before it ever took effect**. You can't certify against a
+transparency rules (Art. 50) took effect Aug 2, 2026. California's AI Transparency Act
+became operative the same day. You can't certify against a
 moving target — but you *can* build the muscle to investigate and get ready.
 
 ## What's inside
@@ -33,7 +32,6 @@ moving target — but you *can* build the muscle to investigate and get ready.
 ## Laws covered (v1)
 - **EU AI Act** — transparency (Art. 50), prohibited practices (Art. 5), high-risk human oversight (Art. 14), GPAI docs (Art. 53).
 - **California AI Transparency Act** (SB 942, amended by AB 853) + **Generative AI Training Data Transparency Act** (AB 2013).
-- **Colorado AI Act** (SB 24-205) — included as **superseded / historical** to show how fast this moves.
 
 ## How to use it
 1. **Browse** `data/obligations.json` to learn the obligations in plain English.
