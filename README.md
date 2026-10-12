@@ -12,8 +12,9 @@ Regulations describe what an AI system should and shouldn't do. This repo turns 
 
 ## Why "readiness," not "compliance"
 Because the ground moves. While building this (August 2026): the EU AI Act's
-transparency rules (Art. 50) took effect Aug 2, 2026 while most of its high-risk
-obligations were postponed by a year, and California's AI Transparency Act became
+transparency rules (Art. 50) took effect Aug 2, 2026, while its high-risk obligations
+were pushed back to Dec 2, 2027 for stand-alone systems and Aug 2, 2028 for AI built
+into regulated products ([Regulation (EU) 2026/1744](https://cdp.cooley.com/digital-ai-omnibus-delays-key-deadlines-introduces-new-rules/)). California's AI Transparency Act became
 operative the same day after being amended and re-dated. You can't certify against a
 moving target — but you *can* build the muscle to investigate and get ready.
 
