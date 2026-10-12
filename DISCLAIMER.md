@@ -15,5 +15,4 @@ it is NOT a guarantee, certification, or assessment of legal compliance.**
 - No warranty of any kind. The maintainers are not liable for any use of this content.
 
 Sources are cited per obligation in `data/obligations.json`. Primary sources include
-EUR-Lex (EU), the California Legislative Information site, and the Colorado General
-Assembly.
+EUR-Lex (EU), and the California Legislative Information site.

@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "title": "AI Regulation Readiness \u2014 key dates timeline",
+    "status_as_of": "2026-08-04",
+    "type_values": {
+      "mandatory": "a legal deadline",
+      "voluntary": "an optional commitment you can opt into",
+      "informational": "a status change, not a deadline"
+    },
+    "note": "Educational timetable of key AI-regulation dates. Dates change \u2014 several already have. Re-verify against the cited primary source. Not legal advice.",
+    "not_legal_advice": true
+  },
+  "dates": [
+    {
+      "date": "2024-11-01",
+      "jurisdiction": "European Union",
+      "law": "EU AI Act \u2014 AI Pact",
+      "milestone": "Voluntary pledges to begin applying AI Act principles ahead of deadlines",
+      "type": "voluntary",
+      "source_url": "https://digital-strategy.ec.europa.eu/en/policies/ai-pact"
+    },
+    {
+      "date": "2025-02-02",
+      "jurisdiction": "European Union",
+      "law": "EU AI Act",
+      "milestone": "Prohibited practices (Art. 5) apply",
+      "type": "mandatory",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    },
+    {
+      "date": "2025-08-02",
+      "jurisdiction": "European Union",
+      "law": "EU AI Act",
+      "milestone": "General-purpose AI (GPAI) model obligations apply",
+      "type": "mandatory",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    },
+    {
+      "date": "2026-08-02",
+      "jurisdiction": "European Union",
+      "law": "EU AI Act",
+      "milestone": "Transparency obligations (Art. 50) apply: AI disclosure, synthetic-content marking, deepfake labeling",
+      "type": "mandatory",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    },
+    {
+      "date": "2026-12-02",
+      "jurisdiction": "European Union",
+      "law": "EU AI Act",
+      "milestone": "Synthetic-content marking required for pre-existing generative systems; transitional deadline for new AI-CSAM / NCII prohibitions (Digital Omnibus)",
+      "type": "mandatory",
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/"
+    },
+    {
+      "date": "2027-12-02",
+      "jurisdiction": "European Union",
+      "law": "EU AI Act",
+      "milestone": "High-risk obligations apply for Annex III (standalone) systems (postponed via Digital Omnibus)",
+      "type": "mandatory",
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/"
+    },
+    {
+      "date": "2028-08-02",
+      "jurisdiction": "European Union",
+      "law": "EU AI Act",
+      "milestone": "High-risk obligations apply for Annex I (product-embedded) systems",
+      "type": "mandatory",
+      "source_url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/"
+    },
+    {
+      "date": "2026-01-01",
+      "jurisdiction": "California, USA",
+      "law": "CA AB 2013",
+      "milestone": "Generative AI training-data transparency in force",
+      "type": "mandatory",
+      "source_url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240AB2013"
+    },
+    {
+      "date": "2026-08-02",
+      "jurisdiction": "California, USA",
+      "law": "CA AI Transparency Act (SB 942)",
+      "milestone": "Covered-provider duties operative: free AI-detection tool, manifest + latent disclosures",
+      "type": "mandatory",
+      "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB942"
+    },
+    {
+      "date": "2027-01-01",
+      "jurisdiction": "California, USA",
+      "law": "CA AI Transparency Act (SB 942)",
+      "milestone": "Large online platform + generative-AI hosting-platform obligations begin (AB 853)",
+      "type": "mandatory",
+      "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB853"
+    },
+    {
+      "date": "2028-01-01",
+      "jurisdiction": "California, USA",
+      "law": "CA AI Transparency Act (SB 942)",
+      "milestone": "Capture-device manufacturer provisions begin (AB 853)",
+      "type": "mandatory",
+      "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB853"
+    }
+  ]
+}

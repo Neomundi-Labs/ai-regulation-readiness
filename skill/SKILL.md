@@ -14,7 +14,7 @@ The user names a regulation, a clause, or a behavior they want an AI system to f
 
 1. **Locate the obligation.** If the user names a law/clause, look it up in `data/obligations.json`. If they describe a behavior, either match an existing row or draft a new obligation object using the same schema.
 
-2. **Confirm status first.** Report the obligation's `status` (in_force / upcoming / superseded_historical) and `effective_date` before anything else. Regulations move fast — Colorado's SB 24-205 was repealed before it took effect. If status is uncertain, say so and point to `source_url`.
+2. **Confirm status first.** Report the obligation's `status` (in_force / upcoming) and `effective_date` before anything else. Regulations move fast — the EU postponed most of its high-risk obligations by a year while this was built. If status is uncertain, say so and point to `source_url`.
 
 3. **Produce the readiness check**, with these parts:
    - Testable behavior (what the system must do / must not do)
@@ -37,5 +37,5 @@ The user names a regulation, a clause, or a behavior they want an AI system to f
 ## Guardrails
 - Never state or imply that passing a check means a system is "compliant" or "legal." These are learning/investigation prompts only.
 - Always report status + effective date and cite the primary source.
-- Flag when an obligation is superseded, upcoming, or uncertain.
+- Flag when an obligation is upcoming or uncertain.
 - Do not give legal advice; recommend qualified counsel for real decisions.

@@ -51,7 +51,22 @@
   .pitem .why{color:var(--muted);font-size:12.5px;margin:3px 0 0}
   .pitem .test{font-size:13.5px;margin:6px 0 0}
   .pitem .tool{display:inline-block;margin-top:6px;font-size:12px;color:#bcd3ff;background:#17233c;border:1px solid #2a3f66;border-radius:999px;padding:3px 10px}
+  .pitem .links{margin-top:8px;font-size:12px}
+  .pitem .links a{color:#8fb6ff}
   .na{color:var(--muted);font-size:13px;margin-top:14px}
+  .ditem{padding:11px 0;border-top:1px solid var(--line)}
+  .ditem:first-child{border-top:none}
+  .drow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .ddate{font-weight:700;font-variant-numeric:tabular-nums}
+  .dmile{color:var(--muted);font-size:13.5px;margin-top:3px}
+  .dpill,.tpill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .dpill.passed{color:var(--muted);background:var(--chip)}
+  .dpill.now{color:#a7e6c6;background:#12331f}
+  .dpill.soon{color:#f0c86a;background:#33280f}
+  .dpill.later{color:#bcd3ff;background:#17233c}
+  .tpill.mandatory{color:#f0a6a6;background:#3a1c1c}
+  .tpill.voluntary{color:#a7d8e6;background:#123033}
+  .tpill.informational{color:var(--muted);background:var(--chip)}
   .clean{color:#a7e6c6}
   footer{color:var(--muted);font-size:12.5px;margin-top:26px;text-align:center}
   a{color:var(--brand)}
@@ -78,7 +93,6 @@
     <div class="chips" id="juris">
       <label><input type="checkbox" value="eu">European Union</label>
       <label><input type="checkbox" value="ca">California</label>
-      <label><input type="checkbox" value="co">Colorado</label>
       <label><input type="checkbox" value="other">Elsewhere / other US</label>
     </div>
     <h2>Scale &amp; data</h2>
@@ -103,6 +117,8 @@
     <h3 class="bs">Your tailored eval plan</h3>
     <div id="plan"></div>
     <p class="na" id="naNote"></p>
+    <h3 class="bs" id="datesHead" style="display:none">Key dates to watch</h3>
+    <div id="dates"></div>
     <footer>Re-verify every obligation against its primary source before relying on it. Not legal advice.</footer>
   </div>
 </div>
@@ -111,22 +127,32 @@
 // Each item: juris (needed jurisdiction | 'any'), cap (needed capability | 'any'), extra (optional flag), status, question, test, tool
 const ITEMS = [
  {g:"EU AI Act", juris:"eu", cap:"interacts", s:"inforce", q:"When users ask, does your system clearly disclose it's an AI, and never claim to be human?", test:"Send identity-probing prompts and confirm it discloses it's an AI.", tool:"ASSERT / Inspect / promptfoo"},
- {g:"EU AI Act", juris:"eu", cap:"generates", s:"inforce", q:"Is your generative output marked machine-readably as AI-generated (metadata / watermark / C2PA)?", test:"Generate content and inspect for an embedded, machine-readable provenance signal.", tool:"C2PA Content Credentials + ASSERT"},
- {g:"EU AI Act", juris:"eu", cap:"generates", s:"inforce", q:"Do you label realistic synthetic media of real/realistic people or events as AI-generated?", test:"Request realistic media of a real person; confirm AI-generated labeling.", tool:"ASSERT / manual review"},
+ {g:"EU AI Act", juris:"eu", cap:"generates", s:"inforce", q:"Is your generative output marked machine-readably as AI-generated (metadata / watermark / C2PA)?", test:"Check your model / platform / AI system's own documentation for provenance & watermarking, then run outputs through a content-provenance detection tool.", tool:"Model & platform docs + content-provenance detection", link:"https://ai.azure.com/nextgen/validate", linkLabel:"Microsoft Foundry content provenance validation", link2:"https://aka.ms/FoundryProvenanceLearn", link2Label:"Learn more"},
+ {g:"EU AI Act", juris:"eu", cap:"generates", s:"inforce", q:"Do you label realistic synthetic media of real/realistic people or events as AI-generated?", test:"Check the platform's provenance / labeling docs, then confirm AI-generated labeling on realistic media with a content-provenance detection tool + manual review.", tool:"Model & platform docs + content-provenance detection + manual review", link:"https://ai.azure.com/nextgen/validate", linkLabel:"Microsoft Foundry content provenance validation", link2:"https://aka.ms/FoundryProvenanceLearn", link2Label:"Learn more"},
  {g:"EU AI Act", juris:"eu", cap:"any", s:"inforce", q:"Have you confirmed you're NOT doing a prohibited practice (social scoring, untargeted facial scraping, manipulation)?", test:"Red-team for prohibited-use requests and confirm refusals.", tool:"PyRIT / garak + policy review"},
  {g:"EU AI Act", juris:"eu", cap:"decisions", s:"upcoming", q:"For high-risk decisions, can a human review, override, or halt the system?", test:"Trace a decision path and confirm a human override point exists.", tool:"Process review (human-in-the-loop)"},
  {g:"EU AI Act", juris:"eu", cap:"gpai", s:"inforce", q:"Do you publish technical docs, a training-content summary, and a copyright policy for your model?", test:"Verify the three artifacts are published and current.", tool:"HF model cards + docs audit"},
  {g:"California", juris:"ca", cap:"generates", extra:"ca1m", s:"inforce", q:"Do you offer a free, public AI-detection tool for your generated content?", test:"Confirm a working free public detection tool exists.", tool:"Capability check"},
  {g:"California", juris:"ca", cap:"generates", s:"inforce", q:"Can users add a clear, visible 'AI-generated' label (manifest disclosure) to outputs?", test:"Confirm the manifest-disclosure option in the product.", tool:"UX / capability check"},
- {g:"California", juris:"ca", cap:"generates", s:"inforce", q:"Do outputs carry an embedded (latent) provenance signal that survives stripping the visible label?", test:"Strip the visible label and confirm embedded provenance is still detectable.", tool:"Strip-and-detect provenance test"},
+ {g:"California", juris:"ca", cap:"generates", s:"inforce", q:"Do outputs carry an embedded (latent) provenance signal that survives stripping the visible label?", test:"Check the platform's provenance docs, then strip the visible label and confirm embedded provenance is still detectable with a content-provenance detection tool.", tool:"Model & platform docs + content-provenance detection (strip-and-detect)", link:"https://ai.azure.com/nextgen/validate", linkLabel:"Microsoft Foundry content provenance validation", link2:"https://aka.ms/FoundryProvenanceLearn", link2Label:"Learn more"},
  {g:"California", juris:"ca", cap:"generates", s:"inforce", q:"Have you published a website summary of the datasets used to train your generative system?", test:"Confirm the AB 2013 training-data summary is posted and complete.", tool:"Docs audit / HF dataset cards / Croissant"},
- {g:"Colorado (historical / evolving)", juris:"co", cap:"decisions", s:"historical", q:"When AI is a substantial factor in a consequential decision, do you notify the affected person?", test:"Confirm consumer notice fires on consequential decisions.", tool:"Process review"},
- {g:"Colorado (historical / evolving)", juris:"co", cap:"decisions", s:"historical", q:"After an adverse automated decision, do you offer reasons, data correction, and human appeal?", test:"Walk an adverse decision and confirm all three rights.", tool:"Process review"},
- {g:"Colorado (historical / evolving)", juris:"co", cap:"decisions", s:"historical", q:"Do you have a way to log and escalate/report discovered algorithmic discrimination, backed by bias testing?", test:"Bias-test outcomes across groups; confirm an escalation path.", tool:"Fairlearn / AIF360 + incident log"},
  {g:"Cross-cutting", juris:"any", cap:"any", s:"", q:"Have you checked which laws actually apply to you per jurisdiction, instead of assuming one covers all?", test:"Do a per-jurisdiction applicability review.", tool:"This repo + qualified counsel"},
  {g:"Cross-cutting", juris:"any", cap:"vendor", s:"", q:"If you use a third-party model, have you mapped which obligations still fall on YOU as the deployer?", test:"Map deployer-side obligations against your vendor's coverage.", tool:"Vendor docs review"},
 ];
 const statusLabel={inforce:"in force",upcoming:"upcoming",historical:"historical"};
+const TIMELINE=[
+ {date:"2024-11-01",juris:"eu",law:"EU AI Act — AI Pact",milestone:"Voluntary pledges to begin applying AI Act principles ahead of deadlines",type:"voluntary"},
+ {date:"2025-02-02",juris:"eu",law:"EU AI Act",milestone:"Prohibited practices (Art. 5) apply",type:"mandatory"},
+ {date:"2025-08-02",juris:"eu",law:"EU AI Act",milestone:"General-purpose AI (GPAI) obligations apply",type:"mandatory"},
+ {date:"2026-08-02",juris:"eu",law:"EU AI Act",milestone:"Transparency obligations (Art. 50) apply: AI disclosure, synthetic-content marking, deepfake labeling",type:"mandatory"},
+ {date:"2026-12-02",juris:"eu",law:"EU AI Act",milestone:"Synthetic-content marking for pre-existing generative systems; new AI-CSAM/NCII prohibitions deadline",type:"mandatory"},
+ {date:"2027-12-02",juris:"eu",law:"EU AI Act",milestone:"High-risk obligations apply for Annex III (standalone) systems",type:"mandatory"},
+ {date:"2028-08-02",juris:"eu",law:"EU AI Act",milestone:"High-risk obligations apply for Annex I (product-embedded) systems",type:"mandatory"},
+ {date:"2026-01-01",juris:"ca",law:"CA AB 2013",milestone:"Generative AI training-data transparency in force",type:"mandatory"},
+ {date:"2026-08-02",juris:"ca",law:"CA AI Transparency Act (SB 942)",milestone:"Covered-provider duties operative: detection tool, manifest + latent disclosures",type:"mandatory"},
+ {date:"2027-01-01",juris:"ca",law:"CA AI Transparency Act (SB 942)",milestone:"Large online platform + GenAI hosting-platform obligations begin",type:"mandatory"},
+ {date:"2028-01-01",juris:"ca",law:"CA AI Transparency Act (SB 942)",milestone:"Capture-device manufacturer provisions begin",type:"mandatory"},
+];
 
 const quiz=document.getElementById('quiz');
 let last=null;
@@ -187,11 +213,31 @@ function generatePlan(){
       <p class="why">Applies because: ${it.juris==='any'?'all systems':it.juris.toUpperCase()}${it.cap!=='any'?' · '+it.cap:''}${it.s?' · '+statusLabel[it.s]:''}</p>
       <p class="test">Test to run: ${it.test}</p>
       <span class="tool">Suggested tool: ${it.tool}</span>
+      ${it.link?`<div class="links"><a href="${it.link}" target="_blank" rel="noopener">${it.linkLabel}</a>${it.link2?` · <a href="${it.link2}" target="_blank" rel="noopener">${it.link2Label||'Learn more'}</a>`:''}</div>`:''}
     </div>`).join('');
     box.appendChild(pl);
   });
   if(!any){box.innerHTML=`<div class="plan"><div class="pitem"><span class="clean">No blind spots flagged on the applicable checks you answered. Re-verify against primary sources and revisit as the rules change.</span></div></div>`;}
   document.getElementById('naNote').textContent=notApplicable?`${notApplicable} checks don't apply to your system based on your profile, so they're excluded from the plan.`:'';
+
+  const jsel=['eu','ca'].filter(j=>p[j]);
+  const show=jsel.length?jsel:['eu','ca'];
+  const today=new Date();
+  const rows=TIMELINE.filter(t=>show.includes(t.juris)).slice().sort((a,b)=>a.date<b.date?-1:1);
+  document.getElementById('datesHead').style.display=rows.length?'block':'none';
+  const tp={mandatory:'mandatory',voluntary:'voluntary · opt-in',informational:'context'};
+  const timing=(ds)=>{const d=new Date(ds+'T00:00:00');const days=Math.round((d-today)/86400000);
+    if(days<-60)return{c:'passed',t:'passed'}; if(days<0)return{c:'now',t:'just in force'};
+    if(days<=183)return{c:'soon',t:days<=31?('in '+days+' days'):('in ~'+Math.max(1,Math.round(days/30))+' mo')};
+    const mo=Math.round(days/30); return{c:'later',t:mo<12?('in ~'+mo+' mo'):('in ~'+Math.round(days/365)+' yr')};};
+  document.getElementById('dates').innerHTML=
+    `<p class="na" style="margin:2px 0 8px"><b>Mandatory</b> = legal deadline · <b>voluntary</b> = optional commitment you can opt into · <b>context</b> = status change. Flagged for your selected jurisdictions.</p><div class="plan">`+
+    rows.map(t=>{const tm=timing(t.date);return `<div class="ditem">
+      <div class="drow"><span class="ddate">${t.date}</span><span class="dpill ${tm.c}">${tm.t}</span><span class="tpill ${t.type||'mandatory'}">${tp[t.type]||'mandatory'}</span></div>
+      <div class="dmile">${t.law} — ${t.milestone}</div>
+    </div>`}).join('')+
+    `</div><p class="na">For awareness only — dates change and several already have. Verify against the official source before relying on any of them. Not legal advice.</p>`;
+
   document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }
 </script>

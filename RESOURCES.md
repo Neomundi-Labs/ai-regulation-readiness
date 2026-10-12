@@ -48,5 +48,11 @@ Status as of 2026-08-04. Verify a project is still maintained before you rely on
 - **[SHAP](https://github.com/shap/shap)** — community · MIT. Feature-level explanations for any model. *Helps with: interpretability for high-risk decisions.*
 - **[InterpretML](https://github.com/interpretml/interpret)** — Microsoft Research origin · MIT. Glass-box models + black-box explanations. *Helps with: interpretability/transparency.*
 
+## Content provenance & detection
+*Verify whether content is AI-generated and carries a provenance signal — the right lens for the marking / labeling checks. (ASSERT is for behavioral evals, not provenance detection.)*
+
+- **[C2PA / Content Credentials](https://github.com/contentauth/c2pa-rs)** — Coalition for Content Provenance and Authenticity · Apache-2.0 / MIT. Open standard + libraries to attach and verify tamper-evident provenance metadata on media. *Helps with: EU AI Act Art. 50 marking, CA latent disclosure.*
+- **Platform-native validators** (not open source, but worth knowing): [Microsoft Foundry content provenance validation](https://ai.azure.com/nextgen/validate) — check whether content carries provenance from a platform's models ([learn more](https://aka.ms/FoundryProvenanceLearn)). Always start by reading your model / platform / AI system's own provenance documentation.
+
 ---
 *Missing a tool? See [CONTRIBUTING.md](CONTRIBUTING.md). Inclusion here is not an endorsement or a compliance claim.*
