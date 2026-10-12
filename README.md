@@ -1,16 +1,14 @@
 # AI Regulation Readiness
 
+*Readiness checks, not legal advice.*
+
 > **What you'll get:** a dataset of AI-law obligations (EU AI Act, California) turned into testable behaviors, each with a status, effective date and source link. Also a browser self-assessment that lists your blind spots, and a skill that turns any clause into a readiness check.
 >
 > **Why "readiness":** the rules move. EU AI Act Art. 50 transparency took effect Aug 2, 2026, and California's AI Transparency Act became operative the same day.
 
-**A starting point to investigate, learn about, and get ready for AI regulations — NOT a guarantee of compliance, and NOT legal advice.**
+I keep coming back to one question: how would a team know whether its AI system is ready for the rules being written about it?
 
-Regulations describe what an AI system should and shouldn't do. This repo turns a
-handful of those obligations into plain-English, *testable* readiness checks, plus a
-self-assessment and a curated list of open-source tools to help you prepare. It's a
-learning and investigation aid — a way to get oriented and find your blind spots, not
-a certification of anything.
+Regulations describe what an AI system should and shouldn't do. This repo turns a handful of those obligations into plain-English, testable readiness checks, plus a self-assessment and a curated list of open-source tools to help you prepare. It's a learning and investigation aid, a way to get oriented and find your blind spots, not a certification of anything.
 
 ## Why "readiness," not "compliance"
 Because the ground moves. While building this (August 2026): the EU AI Act's
